@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centivo — Sales/Renewal Workflow Project Plan</title>
+<style>
+  :root {
+    --navy: #12263a;
+    --navy-light: #1f3a56;
+    --slate: #4b5b6b;
+    --teal: #1c8c7c;
+    --teal-light: #e4f3f0;
+    --amber: #c08a1e;
+    --amber-light: #fbf1de;
+    --navy-light-bg: #e7edf2;
+    --red: #b8483f;
+    --border: #dde3e8;
+    --bg: #f6f8f9;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  header.top { background: var(--navy); color: #fff; padding: 36px 24px; }
+  header.top .wrap { padding-top: 0; padding-bottom: 0; }
+  header.top h1 { margin: 0 0 6px; font-size: 26px; font-weight: 650; }
+  header.top .sub { color: #b7c4d1; font-size: 15px; margin-bottom: 18px; }
+  header.top .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+  .pill {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    padding: 4px 11px; border-radius: 999px; color: #dfe8f0;
+  }
+  .overall-progress { margin-top: 22px; }
+  .overall-progress .label { font-size: 12px; color: #b7c4d1; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em;}
+  .bar-track { background: rgba(255,255,255,0.12); border-radius: 999px; height: 10px; overflow: hidden; }
+  .bar-fill { background: var(--teal); height: 100%; border-radius: 999px; transition: width .25s ease; width: 0%; }
+
+  .toolbar { display: flex; justify-content: flex-end; gap: 10px; margin: 24px 0 6px; }
+  button.action {
+    background: var(--card); border: 1px solid var(--border); color: var(--navy);
+    padding: 7px 14px; border-radius: 7px; font-size: 13px; cursor: pointer;
+  }
+  button.action:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ---------- GANTT ---------- */
+  .gantt-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px 24px 18px; margin: 20px 0 8px;
+  }
+  .gantt-title { font-size: 16px; font-weight: 650; margin-bottom: 2px; }
+  .gantt-sub { font-size: 12.5px; color: var(--slate); margin-bottom: 18px; }
+
+  .gantt-header {
+    display: grid; grid-template-columns: 168px repeat(8, 1fr);
+    font-size: 10.5px; color: var(--slate); text-transform: uppercase; letter-spacing: .03em;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 4px;
+  }
+  .gantt-header .wk { text-align: center; line-height: 1.4; }
+  .gantt-header .wk .n { font-weight: 700; color: var(--navy); display:block; }
+
+  .gantt-chart { position: relative; }
+  .gantt-row {
+    display: grid; grid-template-columns: 168px 1fr;
+    align-items: center; height: 46px;
+  }
+  .gantt-row .row-label { font-size: 13px; font-weight: 600; padding-right: 10px; }
+  .gantt-row .row-label .dates { display: block; font-size: 10.5px; font-weight: 500; color: var(--slate); margin-top: 2px; }
+  .track {
+    position: relative; height: 26px; background: #eef1f3; border-radius: 999px;
+    background-image: repeating-linear-gradient(to right, var(--border), var(--border) 1px, transparent 1px, transparent 12.5%);
+  }
+  .bar {
+    position: absolute; top: 0; height: 26px; border-radius: 999px;
+    display: flex; align-items: center; padding: 0 12px;
+    font-size: 11.5px; font-weight: 650; color: #fff; white-space: nowrap; overflow: hidden;
+  }
+  .bar.p1 { background: var(--teal); }
+  .bar.p2 { background: var(--navy-light); }
+  .bar.p3 { background: var(--amber); }
+
+  .gantt-milestones { position: relative; height: 40px; margin-top: 2px; }
+  .gantt-milestones .lane { position: absolute; left: 168px; right: 0; top: 0; height: 100%; }
+  .milestone { position: absolute; top: 0; transform: translateX(-50%); text-align: center; width: 92px; }
+  .milestone .diamond {
+    width: 9px; height: 9px; background: var(--navy); transform: rotate(45deg);
+    margin: 0 auto 6px; border-radius: 1px;
+  }
+  .milestone .m-label { font-size: 10px; color: var(--navy); font-weight: 650; line-height: 1.25; }
+  .milestone .m-date { font-size: 9.5px; color: var(--slate); margin-top: 1px; }
+  .milestone-lines { position: absolute; left: 168px; right: 0; top: -152px; height: 152px; pointer-events: none; }
+  .m-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed #c7d0d8; }
+
+  .legend { display: flex; gap: 18px; margin-top: 16px; font-size: 11.5px; color: var(--slate); flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .legend .p1 { background: var(--teal); } .legend .p2 { background: var(--navy-light); } .legend .p3 { background: var(--amber); }
+
+  /* ---------- PHASE CARDS ---------- */
+  .phase {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    margin: 18px 0; overflow: hidden;
+  }
+  .phase-head { padding: 18px 24px 14px; border-bottom: 1px solid var(--border); }
+  .phase-head .row1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .phase-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%; font-size: 12.5px; font-weight: 600;
+    margin-right: 10px; flex-shrink: 0; color: #fff;
+  }
+  .phase[data-phase="1"] .phase-num { background: var(--teal); }
+  .phase[data-phase="2"] .phase-num { background: var(--navy-light); }
+  .phase[data-phase="3"] .phase-num { background: var(--amber); }
+  .phase-title { display: flex; align-items: center; font-size: 17px; font-weight: 650; }
+  .phase-dates { font-size: 12.5px; color: var(--slate); }
+  .status-badge { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .03em; padding: 4px 10px; border-radius: 999px; }
+  .status-not { background: #eceff1; color: #5b6670; }
+  .status-progress { background: var(--amber-light); color: var(--amber); }
+  .status-complete { background: var(--teal-light); color: var(--teal); }
+  .phase-goal { font-size: 13.5px; color: var(--slate); margin: 8px 0 12px; max-width: 660px; }
+  .phase-bar-track { background: #eef1f3; border-radius: 999px; height: 6px; overflow: hidden; }
+  .phase-bar-fill { background: var(--teal); height: 100%; border-radius: 999px; width: 0%; transition: width .2s ease; }
+  .phase-progress-label { font-size: 11.5px; color: var(--slate); margin-top: 5px; }
+
+  .activities { padding: 4px 24px 2px; }
+  .activity { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--border); }
+  .activity:last-child { border-bottom: none; }
+  .activity input[type=checkbox] { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
+  .activity label { flex: 1; font-size: 14px; cursor: pointer; }
+  .activity.done label { color: #8b98a3; text-decoration: line-through; }
+
+  .phase-footer { background: #fafbfc; padding: 12px 24px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--slate); }
+  .phase-footer strong { color: var(--navy); }
+
+  h2.section-title { font-size: 18px; font-weight: 650; margin: 36px 0 4px; color: var(--navy); }
+  p.section-sub { color: var(--slate); font-size: 13px; margin: 0 0 16px; }
+
+  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 700px) { .rec-grid { grid-template-columns: 1fr; } .gantt-header, .gantt-row { grid-template-columns: 110px 1fr; } .milestone { width: 60px; font-size: 9px;} }
+  .rec-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px; }
+  .rec-card .rec-title { font-size: 13.5px; font-weight: 650; margin-bottom: 5px; color: var(--navy); }
+  .rec-card .rec-body { font-size: 13px; color: var(--slate); }
+
+  .open-items { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 4px 20px; }
+  .open-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+  .open-item:last-child { border-bottom: none; }
+  .open-item .tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; background: var(--red); color: #fff; height: fit-content; white-space: nowrap; }
+  .open-item .tag.gate { background: var(--amber); }
+
+  footer.note { margin-top: 36px; font-size: 12px; color: #8b98a3; border-top: 1px solid var(--border); padding-top: 16px; }
+
+  @media print {
+    header.top { background: #fff !important; color: var(--navy) !important; }
+    .pill, .status-badge { border: 1px solid var(--border) !important; }
+    .toolbar { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Sales / Renewal Workflow — Project Plan</h1>
+    <div class="sub">Centivo · Phase 1 scope: mid-market new business proposals (stop-loss marketing → proposal generation) and renewals, end to end</div>
+    <div class="meta">
+      <span class="pill">Owner: Louis Levine</span>
+      <span class="pill">Working team: Ashok · Andrea · Mark</span>
+      <span class="pill">Window: Jul 13 – Sept 4, 2026 (8 weeks)</span>
+    </div>
+    <div class="overall-progress">
+      <div class="label">Overall progress — <span id="overall-pct">0%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="overall-bar"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="toolbar">
+    <button class="action" onclick="window.print()">Export / Print</button>
+    <button class="action" onclick="resetAll()">Reset checklist</button>
+  </div>
+
+  <!-- ============ GANTT ============ -->
+  <div class="gantt-card">
+    <div class="gantt-title">Timeline</div>
+    <div class="gantt-sub">Eight weeks, Jul 13 – Sept 4, 2026. Bars show planned span; diamonds mark the four target dates for this engagement.</div>
+
+    <div class="gantt-header">
+      <div></div>
+      <div class="wk"><span class="n">Wk 1</span>Jul 13</div>
+      <div class="wk"><span class="n">Wk 2</span>Jul 20</div>
+      <div class="wk"><span class="n">Wk 3</span>Jul 27</div>
+      <div class="wk"><span class="n">Wk 4</span>Aug 3</div>
+      <div class="wk"><span class="n">Wk 5</span>Aug 10</div>
+      <div class="wk"><span class="n">Wk 6</span>Aug 17</div>
+      <div class="wk"><span class="n">Wk 7</span>Aug 24</div>
+      <div class="wk"><span class="n">Wk 8</span>Aug 31</div>
+    </div>
+
+    <div class="gantt-chart">
+      <div class="gantt-row">
+        <div class="row-label">Design &amp; Discovery<span class="dates">Jul 13 – Jul 31</span></div>
+        <div class="track"><div class="bar p1" style="left:0%; width:32%;">Design &amp; Discovery</div></div>
+      </div>
+      <div class="gantt-row">
+        <div class="row-label">Build &amp; Pilot<span class="dates">Jul 25 – Aug 21</span></div>
+        <div class="track"><div class="bar p2" style="left:21%; width:49%;">Build &amp; Pilot</div></div>
+      </div>
+      <div class="gantt-row">
+        <div class="row-label">Rollout<span class="dates">Aug 22 – Sept 4</span></div>
+        <div class="track"><div class="bar p3" style="left:71%; width:24%;">Rollout</div></div>
+      </div>
+
+      <div class="gantt-milestones">
+        <div class="milestone-lines">
+          <div class="m-line" style="left:32%;"></div>
+          <div class="m-line" style="left:69.6%;"></div>
+          <div class="m-line" style="left:82.1%;"></div>
+          <div class="m-line" style="left:94.6%;"></div>
+        </div>
+        <div class="lane">
+          <div class="milestone" style="left:32%;"><div class="diamond"></div><div class="m-label">Design &amp; Discovery complete</div><div class="m-date">Jul 31</div></div>
+          <div class="milestone" style="left:69.6%;"><div class="diamond"></div><div class="m-label">Build &amp; Pilot complete</div><div class="m-date">Aug 21</div></div>
+          <div class="milestone" style="left:82.1%;"><div class="diamond"></div><div class="m-label">Rollout target complete</div><div class="m-date">Aug 28</div></div>
+          <div class="milestone" style="left:94.6%;"><div class="diamond"></div><div class="m-label">Hard deadline</div><div class="m-date">Sept 4</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="p1"></i>Design &amp; Discovery</span>
+      <span><i class="p2"></i>Build &amp; Pilot</span>
+      <span><i class="p3"></i>Rollout</span>
+    </div>
+  </div>
+
+  <!-- ============ PHASE 1 ============ -->
+  <section class="phase" data-phase="1">
+    <div class="phase-head">
+      <div class="row1">
+        <div class="phase-title"><span class="phase-num">1</span>Design &amp; Discovery</div>
+        <span class="status-badge status-not" data-badge>Not started</span>
+      </div>
+      <div class="phase-dates">Weeks 1–3 · Jul 13 – Jul 31, 2026</div>
+      <p class="phase-goal">Audit the current-state workflow with Andrea and Mark, capture a time/volume baseline and business case inputs, design the target-state workflow and human-in-the-loop checkpoints, and determine the data-handling approach for any member-level or PHI data identified.</p>
+      <div class="phase-bar-track"><div class="phase-bar-fill" data-fill></div></div>
+      <div class="phase-progress-label"><span data-count>0/0</span> deliverables complete</div>
+    </div>
+    <div class="activities">
+      <div class="activity"><input type="checkbox" id="p1-1"><label for="p1-1">Current-state sales/renewal proposal workflow documented</label></div>
+      <div class="activity"><input type="checkbox" id="p1-2"><label for="p1-2">Future-state workflow design and human-in-the-loop checkpoints designed</label></div>
+      <div class="activity"><input type="checkbox" id="p1-3"><label for="p1-3">Speed / Efficiency / Accuracy baseline and business case inputs captured</label></div>
+      <div class="activity"><input type="checkbox" id="p1-4"><label for="p1-4">Data-handling approach for any member-level/PHI data determined</label></div>
+      <div class="activity"><input type="checkbox" id="p1-5"><label for="p1-5">Scope and design signed off before Build &amp; Pilot begins</label></div>
+    </div>
+    <div class="phase-footer"><strong>Deliverables:</strong> current-state workflow documentation, future-state workflow design, time/volume baseline &amp; business case inputs — all as docs.</div>
+  </section>
+
+  <!-- ============ PHASE 2 ============ -->
+  <section class="phase" data-phase="2">
+    <div class="phase-head">
+      <div class="row1">
+        <div class="phase-title"><span class="phase-num">2</span>Build &amp; Pilot</div>
+        <span class="status-badge status-not" data-badge>Not started</span>
+      </div>
+      <div class="phase-dates">Weeks 2–6 · Jul 25 – Aug 21, 2026 (overlaps Design &amp; Discovery by one week)</div>
+      <p class="phase-goal">Build the target workflow independently, then pilot it on live cases with the relevant team members. Exact build scope and pilot group — Andrea, Mark, or both — will be set coming out of Design &amp; Discovery, not fixed in advance. Kicks off a week early, alongside the tail end of Design &amp; Discovery, to leave room for early experimentation starting the last week of July.</p>
+      <div class="phase-bar-track"><div class="phase-bar-fill" data-fill></div></div>
+      <div class="phase-progress-label"><span data-count>0/0</span> deliverables complete</div>
+    </div>
+    <div class="activities">
+      <div class="activity"><input type="checkbox" id="p2-1"><label for="p2-1">Production workflow built — templates and prompt/skill library, handed to Client's team</label></div>
+      <div class="activity"><input type="checkbox" id="p2-2"><label for="p2-2">Piloted on live cases for at least one week with the relevant team member(s)</label></div>
+      <div class="activity"><input type="checkbox" id="p2-3"><label for="p2-3">Pilot results log captured</label></div>
+    </div>
+    <div class="phase-footer"><strong>Deliverables:</strong> production workflow (templates + prompt/skill library), handed to the Client team; pilot results log.</div>
+  </section>
+
+  <!-- ============ PHASE 3 ============ -->
+  <section class="phase" data-phase="3">
+    <div class="phase-head">
+      <div class="row1">
+        <div class="phase-title"><span class="phase-num">3</span>Rollout</div>
+        <span class="status-badge status-not" data-badge>Not started</span>
+      </div>
+      <div class="phase-dates">Weeks 6–8 · Aug 22 – Sept 4, 2026 (hard deadline)</div>
+      <p class="phase-goal">Train Client's team to operate the finished workflow, finalize the governance baseline and operating runbook, and hand over a recap memo with a roadmap for future phases, including SPD generation.</p>
+      <div class="phase-bar-track"><div class="phase-bar-fill" data-fill></div></div>
+      <div class="phase-progress-label"><span data-count>0/0</span> deliverables complete</div>
+    </div>
+    <div class="activities">
+      <div class="activity"><input type="checkbox" id="p3-1"><label for="p3-1">Team training session(s) delivered</label></div>
+      <div class="activity"><input type="checkbox" id="p3-2"><label for="p3-2">Governance baseline and operating runbook delivered, Client-adapted</label></div>
+      <div class="activity"><input type="checkbox" id="p3-3"><label for="p3-3">Recap memo and roadmap for future phases delivered, including SPD generation sequencing</label></div>
+    </div>
+    <div class="phase-footer"><strong>Deliverables:</strong> team training session(s); governance baseline and operating runbook; recap memo and roadmap for future phases.</div>
+  </section>
+
+  <div class="rec-card" style="margin: 28px 0 8px;">
+    <div class="rec-title">Note to self — this file's limits</div>
+    <div class="rec-body">Checkbox state saves locally in whatever browser opens the file — it won't sync if Ashok and Andrea each open their own copies. Treat Louis's copy as the source of truth and re-issue an updated version at each milestone, the same way other versioned deliverables are handled.</div>
+  </div>
+
+  <h2 class="section-title">Open items &amp; decisions still pending</h2>
+  <p class="section-sub">Carried over from session notes — resolving these unblocks specific work in the phases above.</p>
+  <div class="open-items">
+    <div class="open-item"><span class="tag gate">Gate</span>Census-file data-handling mechanism (BAA / redaction / tokenization) must be resolved before Build &amp; Pilot touches any census input.</div>
+    <div class="open-item"><span class="tag">Decision</span>Who builds — Louis alone, build-together with the team, or train-to-build. Changes cost, timeline, and Rollout's training scope.</div>
+    <div class="open-item"><span class="tag">Decision</span>Default request behavior on med-only vs. med+Rx splits — request by default, or only on demand, given the 3–5+ day underwriting cost.</div>
+    <div class="open-item"><span class="tag">Open</span>Confirm Colleen Russell's company name (transcribed unclearly on the call) before citing it anywhere external.</div>
+    <div class="open-item"><span class="tag">Open</span>Get the engagement agreement signed before further substantive work begins — not yet executed as of this plan's creation.</div>
+  </div>
+
+  <footer class="note">
+    Built Jul 14, 2026 from the Jul 13 sales/renewal working session (Ashok, Andrea, Mark) and the Jun 30 Stuart/Steph session. Source detail: <em>_intel/centivo-intel.md</em> and <em>_intel/centivo-sales-renewal-architecture.md</em>. This is a scope/timeline planning document — it does not restate contract terms, rates, or legal language.
+  </footer>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'centivo-plan-progress-v3';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+  function saveState(state) { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  function updatePhase(section) {
+    const boxes = section.querySelectorAll('.activity input[type=checkbox]');
+    const total = boxes.length;
+    let done = 0;
+    boxes.forEach(b => { if (b.checked) done++; b.closest('.activity').classList.toggle('done', b.checked); });
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    section.querySelector('[data-fill]').style.width = pct + '%';
+    section.querySelector('[data-count]').textContent = done + '/' + total;
+    const badge = section.querySelector('[data-badge]');
+    badge.classList.remove('status-not', 'status-progress', 'status-complete');
+    if (done === 0) { badge.textContent = 'Not started'; badge.classList.add('status-not'); }
+    else if (done === total) { badge.textContent = 'Complete'; badge.classList.add('status-complete'); }
+    else { badge.textContent = 'In progress'; badge.classList.add('status-progress'); }
+    return { done, total };
+  }
+
+  function updateOverall() {
+    let done = 0, total = 0;
+    document.querySelectorAll('.phase').forEach(section => {
+      const r = updatePhase(section);
+      done += r.done; total += r.total;
+    });
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('overall-bar').style.width = pct + '%';
+    document.getElementById('overall-pct').textContent = pct + '%';
+  }
+
+  function init() {
+    const state = loadState();
+    document.querySelectorAll('.activity input[type=checkbox]').forEach(box => {
+      if (state[box.id]) box.checked = true;
+      box.addEventListener('change', () => {
+        const s = loadState();
+        s[box.id] = box.checked;
+        saveState(s);
+        updateOverall();
+      });
+    });
+    updateOverall();
+  }
+
+  function resetAll() {
+    if (!confirm('Reset all checklist progress on this file?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('.activity input[type=checkbox]').forEach(b => b.checked = false);
+    updateOverall();
+  }
+
+  init();
+</script>
+
+</body>
+</html>
