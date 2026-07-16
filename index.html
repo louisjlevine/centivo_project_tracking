@@ -124,6 +124,14 @@
   .status-not { background: #eceff1; color: #5b6670; }
   .status-progress { background: var(--amber-light); color: var(--amber); }
   .status-complete { background: var(--teal-light); color: var(--teal); }
+  .status-blocked { background: #fbe4e2; color: var(--red); }
+  .status-select {
+    font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .03em;
+    padding: 4px 24px 4px 10px; border-radius: 999px; border: none; cursor: pointer;
+    -webkit-appearance: none; -moz-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%234b5b6b'/></svg>");
+    background-repeat: no-repeat; background-position: right 9px center;
+  }
   .phase-goal { font-size: 13.5px; color: var(--slate); margin: 8px 0 12px; max-width: 660px; }
   .phase-bar-track { background: #eef1f3; border-radius: 999px; height: 6px; overflow: hidden; }
   .phase-bar-fill { background: var(--teal); height: 100%; border-radius: 999px; width: 0%; transition: width .2s ease; }
@@ -147,12 +155,6 @@
   .rec-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px; }
   .rec-card .rec-title { font-size: 13.5px; font-weight: 650; margin-bottom: 5px; color: var(--navy); }
   .rec-card .rec-body { font-size: 13px; color: var(--slate); }
-
-  .open-items { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 4px 20px; }
-  .open-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
-  .open-item:last-child { border-bottom: none; }
-  .open-item .tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; background: var(--red); color: #fff; height: fit-content; white-space: nowrap; }
-  .open-item .tag.gate { background: var(--amber); }
 
   footer.note { margin-top: 36px; font-size: 12px; color: #8b98a3; border-top: 1px solid var(--border); padding-top: 16px; }
 
@@ -185,9 +187,11 @@
 <div class="wrap">
 
   <div class="toolbar">
+    <button class="action" onclick="downloadUpdatedFile()" style="border-color: var(--teal); color: var(--teal); font-weight: 650;">⬇ Download updated file</button>
     <button class="action" onclick="window.print()">Export / Print</button>
     <button class="action" onclick="resetAll()">Reset checklist</button>
   </div>
+  <div style="text-align: right; font-size: 11.5px; color: var(--slate); margin: -2px 0 4px;">Check items off below, then click "Download updated file" to save a new index.html with the status baked in — commit and push that file to publish the change.</div>
 
   <!-- ============ GANTT ============ -->
   <div class="gantt-card">
@@ -248,7 +252,12 @@
     <div class="phase-head">
       <div class="row1">
         <div class="phase-title"><span class="phase-num">1</span>Design &amp; Discovery</div>
-        <span class="status-badge status-not" data-badge>Not started</span>
+        <select class="status-select status-not" data-status-select>
+          <option value="Not started" selected>Not started</option>
+          <option value="In progress">In progress</option>
+          <option value="Blocked">Blocked</option>
+          <option value="Complete">Complete</option>
+        </select>
       </div>
       <div class="phase-dates">Weeks 1–3 · Jul 13 – Jul 31, 2026</div>
       <p class="phase-goal">Audit the current-state workflow with Andrea and Mark, capture a time/volume baseline and business case inputs, design the target-state workflow and human-in-the-loop checkpoints, and determine the data-handling approach for any member-level or PHI data identified.</p>
@@ -270,7 +279,12 @@
     <div class="phase-head">
       <div class="row1">
         <div class="phase-title"><span class="phase-num">2</span>Build &amp; Pilot</div>
-        <span class="status-badge status-not" data-badge>Not started</span>
+        <select class="status-select status-not" data-status-select>
+          <option value="Not started" selected>Not started</option>
+          <option value="In progress">In progress</option>
+          <option value="Blocked">Blocked</option>
+          <option value="Complete">Complete</option>
+        </select>
       </div>
       <div class="phase-dates">Weeks 2–6 · Jul 25 – Aug 21, 2026 (overlaps Design &amp; Discovery by one week)</div>
       <p class="phase-goal">Build the target workflow independently, then pilot it on live cases with the relevant team members. Exact build scope and pilot group — Andrea, Mark, or both — will be set coming out of Design &amp; Discovery, not fixed in advance. Kicks off a week early, alongside the tail end of Design &amp; Discovery, to leave room for early experimentation starting the last week of July.</p>
@@ -290,7 +304,12 @@
     <div class="phase-head">
       <div class="row1">
         <div class="phase-title"><span class="phase-num">3</span>Rollout</div>
-        <span class="status-badge status-not" data-badge>Not started</span>
+        <select class="status-select status-not" data-status-select>
+          <option value="Not started" selected>Not started</option>
+          <option value="In progress">In progress</option>
+          <option value="Blocked">Blocked</option>
+          <option value="Complete">Complete</option>
+        </select>
       </div>
       <div class="phase-dates">Weeks 6–8 · Aug 22 – Sept 4, 2026 (hard deadline)</div>
       <p class="phase-goal">Train Client's team to operate the finished workflow, finalize the governance baseline and operating runbook, and hand over a recap memo with a roadmap for future phases, including SPD generation.</p>
@@ -308,16 +327,6 @@
   <div class="rec-card" style="margin: 28px 0 8px;">
     <div class="rec-title">Note to self — this file's limits</div>
     <div class="rec-body">Checkbox state saves locally in whatever browser opens the file — it won't sync if Ashok and Andrea each open their own copies. Treat Louis's copy as the source of truth and re-issue an updated version at each milestone, the same way other versioned deliverables are handled.</div>
-  </div>
-
-  <h2 class="section-title">Open items &amp; decisions still pending</h2>
-  <p class="section-sub">Carried over from session notes — resolving these unblocks specific work in the phases above.</p>
-  <div class="open-items">
-    <div class="open-item"><span class="tag gate">Gate</span>Census-file data-handling mechanism (BAA / redaction / tokenization) must be resolved before Build &amp; Pilot touches any census input.</div>
-    <div class="open-item"><span class="tag">Decision</span>Who builds — Louis alone, build-together with the team, or train-to-build. Changes cost, timeline, and Rollout's training scope.</div>
-    <div class="open-item"><span class="tag">Decision</span>Default request behavior on med-only vs. med+Rx splits — request by default, or only on demand, given the 3–5+ day underwriting cost.</div>
-    <div class="open-item"><span class="tag">Open</span>Confirm Colleen Russell's company name (transcribed unclearly on the call) before citing it anywhere external.</div>
-    <div class="open-item"><span class="tag">Open</span>Get the engagement agreement signed before further substantive work begins — not yet executed as of this plan's creation.</div>
   </div>
 
   <footer class="note">
@@ -343,12 +352,42 @@
     const pct = total ? Math.round((done / total) * 100) : 0;
     section.querySelector('[data-fill]').style.width = pct + '%';
     section.querySelector('[data-count]').textContent = done + '/' + total;
-    const badge = section.querySelector('[data-badge]');
-    badge.classList.remove('status-not', 'status-progress', 'status-complete');
-    if (done === 0) { badge.textContent = 'Not started'; badge.classList.add('status-not'); }
-    else if (done === total) { badge.textContent = 'Complete'; badge.classList.add('status-complete'); }
-    else { badge.textContent = 'In progress'; badge.classList.add('status-progress'); }
     return { done, total };
+  }
+
+  const PHASE_STATUS_KEY = 'centivo-phase-status-v1';
+  const STATUS_CLASSES = ['status-not', 'status-progress', 'status-blocked', 'status-complete'];
+  const STATUS_CLASS_MAP = {
+    'Not started': 'status-not',
+    'In progress': 'status-progress',
+    'Blocked': 'status-blocked',
+    'Complete': 'status-complete'
+  };
+
+  function loadPhaseStatus() {
+    try { return JSON.parse(localStorage.getItem(PHASE_STATUS_KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+  function savePhaseStatus(state) { localStorage.setItem(PHASE_STATUS_KEY, JSON.stringify(state)); }
+
+  function applyStatusClass(select) {
+    STATUS_CLASSES.forEach(c => select.classList.remove(c));
+    select.classList.add(STATUS_CLASS_MAP[select.value] || 'status-not');
+  }
+
+  function initPhaseStatus() {
+    const saved = loadPhaseStatus();
+    document.querySelectorAll('.status-select').forEach(sel => {
+      const phaseId = sel.closest('.phase').dataset.phase;
+      if (saved[phaseId]) sel.value = saved[phaseId];
+      applyStatusClass(sel);
+      sel.addEventListener('change', () => {
+        const s = loadPhaseStatus();
+        s[phaseId] = sel.value;
+        savePhaseStatus(s);
+        applyStatusClass(sel);
+      });
+    });
   }
 
   function updateOverall() {
@@ -373,6 +412,7 @@
         updateOverall();
       });
     });
+    initPhaseStatus();
     updateOverall();
   }
 
@@ -381,6 +421,32 @@
     localStorage.removeItem(STORAGE_KEY);
     document.querySelectorAll('.activity input[type=checkbox]').forEach(b => b.checked = false);
     updateOverall();
+  }
+
+  function downloadUpdatedFile() {
+    // Bake current checkbox state into the "checked" attribute so it survives
+    // as static HTML (the live "checked" property doesn't serialize on its own).
+    document.querySelectorAll('.activity input[type=checkbox]').forEach(b => {
+      if (b.checked) b.setAttribute('checked', ''); else b.removeAttribute('checked');
+    });
+    // Bake the chosen phase status into the "selected" option so it survives as static HTML.
+    document.querySelectorAll('.status-select').forEach(sel => {
+      Array.from(sel.options).forEach(opt => {
+        if (opt.value === sel.value) opt.setAttribute('selected', '');
+        else opt.removeAttribute('selected');
+      });
+    });
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    alert('Downloaded index.html with current status baked in.\n\nReplace the file in your repo, then:\n\ncd centivo-project-plan-git\ngit add index.html\ngit commit -m "update status"\ngit push');
   }
 
   init();
