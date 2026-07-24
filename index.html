@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Centivo — Sales/Renewal Workflow Project Plan</title>
+<title>Centivo — Master Project Plan</title>
 <style>
   :root {
     --navy: #12263a;
@@ -31,18 +31,18 @@
   header.top { background: var(--navy); color: #fff; padding: 36px 24px; }
   header.top .wrap { padding-top: 0; padding-bottom: 0; }
   header.top h1 { margin: 0 0 6px; font-size: 26px; font-weight: 650; }
-  header.top .sub { color: #b7c4d1; font-size: 15px; margin-bottom: 18px; }
-  header.top .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
-  .pill {
-    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
-    padding: 4px 11px; border-radius: 999px; color: #dfe8f0;
-  }
-  .overall-progress { margin-top: 22px; }
+  .overall-progress { margin-top: 20px; }
   .overall-progress .label { font-size: 12px; color: #b7c4d1; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em;}
   .bar-track { background: rgba(255,255,255,0.12); border-radius: 999px; height: 10px; overflow: hidden; }
   .bar-fill { background: var(--teal); height: 100%; border-radius: 999px; transition: width .25s ease; width: 0%; }
 
-  .toolbar { display: flex; justify-content: flex-end; gap: 10px; margin: 24px 0 6px; }
+  .callout {
+    background: var(--teal-light); border: 1px solid #bfe0d9; border-left: 4px solid var(--teal);
+    border-radius: 8px; padding: 14px 18px; margin: 22px 0 4px; font-size: 14px; color: var(--navy);
+  }
+  .callout strong { color: var(--teal); }
+
+  .toolbar { display: flex; justify-content: flex-end; gap: 10px; margin: 20px 0 6px; }
   button.action {
     background: var(--card); border: 1px solid var(--border); color: var(--navy);
     padding: 7px 14px; border-radius: 7px; font-size: 13px; cursor: pointer;
@@ -52,14 +52,14 @@
   /* ---------- GANTT ---------- */
   .gantt-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 22px 24px 18px; margin: 20px 0 8px;
+    padding: 22px 24px 18px; margin: 12px 0 8px;
   }
   .gantt-title { font-size: 16px; font-weight: 650; margin-bottom: 2px; }
   .gantt-sub { font-size: 12.5px; color: var(--slate); margin-bottom: 18px; }
 
   .gantt-header {
-    display: grid; grid-template-columns: 168px repeat(8, 1fr);
-    font-size: 10.5px; color: var(--slate); text-transform: uppercase; letter-spacing: .03em;
+    display: grid; grid-template-columns: 200px repeat(11, 1fr);
+    font-size: 10px; color: var(--slate); text-transform: uppercase; letter-spacing: .02em;
     border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 4px;
   }
   .gantt-header .wk { text-align: center; line-height: 1.4; }
@@ -67,45 +67,50 @@
 
   .gantt-chart { position: relative; }
   .gantt-row {
-    display: grid; grid-template-columns: 168px 1fr;
-    align-items: center; height: 46px;
+    display: grid; grid-template-columns: 200px 1fr;
+    align-items: center; height: 44px;
   }
-  .gantt-row .row-label { font-size: 13px; font-weight: 600; padding-right: 10px; }
-  .gantt-row .row-label .dates { display: block; font-size: 10.5px; font-weight: 500; color: var(--slate); margin-top: 2px; }
+  .gantt-row .row-label { font-size: 12.5px; font-weight: 600; padding-right: 10px; }
   .track {
     position: relative; height: 26px; background: #eef1f3; border-radius: 999px;
-    background-image: repeating-linear-gradient(to right, var(--border), var(--border) 1px, transparent 1px, transparent 12.5%);
+    background-image: repeating-linear-gradient(to right, var(--border), var(--border) 1px, transparent 1px, transparent 9.0909%);
   }
   .bar {
     position: absolute; top: 0; height: 26px; border-radius: 999px;
     display: flex; align-items: center; padding: 0 12px;
-    font-size: 11.5px; font-weight: 650; color: #fff; white-space: nowrap; overflow: hidden;
+    font-size: 11px; font-weight: 650; color: #fff; white-space: nowrap; overflow: hidden;
   }
-  .bar.p1 { background: var(--teal); }
-  .bar.p2 { background: var(--navy-light); }
-  .bar.p3 { background: var(--amber); }
+  .bar.wsA { background: var(--teal); }
+  .bar.found { background: var(--navy-light); }
+  .bar.wsB { background: var(--amber); }
 
-  .gantt-milestones { position: relative; height: 40px; margin-top: 2px; }
-  .gantt-milestones .lane { position: absolute; left: 168px; right: 0; top: 0; height: 100%; }
-  .milestone { position: absolute; top: 0; transform: translateX(-50%); text-align: center; width: 92px; }
+  .gantt-milestones { position: relative; height: 46px; margin-top: 2px; }
+  .gantt-milestones .lane { position: absolute; left: 200px; right: 0; top: 0; height: 100%; }
+  .milestone { position: absolute; top: 0; transform: translateX(-50%); text-align: center; width: 112px; }
   .milestone .diamond {
     width: 9px; height: 9px; background: var(--navy); transform: rotate(45deg);
     margin: 0 auto 6px; border-radius: 1px;
   }
-  .milestone .m-label { font-size: 10px; color: var(--navy); font-weight: 650; line-height: 1.25; }
-  .milestone .m-date { font-size: 9.5px; color: var(--slate); margin-top: 1px; }
-  .milestone-lines { position: absolute; left: 168px; right: 0; top: -152px; height: 152px; pointer-events: none; }
+  .milestone .m-label { font-size: 9.5px; color: var(--navy); font-weight: 650; line-height: 1.25; }
+  .milestone .m-date { font-size: 9px; color: var(--slate); margin-top: 1px; }
+  .milestone-lines { position: absolute; left: 200px; right: 0; top: -176px; height: 176px; pointer-events: none; }
   .m-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed #c7d0d8; }
 
   .legend { display: flex; gap: 18px; margin-top: 16px; font-size: 11.5px; color: var(--slate); flex-wrap: wrap; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .legend .p1 { background: var(--teal); } .legend .p2 { background: var(--navy-light); } .legend .p3 { background: var(--amber); }
+  .legend .wsA { background: var(--teal); } .legend .found { background: var(--navy-light); } .legend .wsB { background: var(--amber); }
+
+  /* ---------- WORKSTREAM HEADERS ---------- */
+  h2.ws-title { font-size: 19px; font-weight: 700; margin: 38px 0 2px; color: var(--navy); display:flex; align-items:center; gap:10px; }
+  h2.ws-title .chip { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing:.03em; padding: 3px 10px; border-radius: 999px; }
+  .chip.sep { background: var(--amber-light); color: var(--amber); }
+  p.ws-sub { color: var(--slate); font-size: 13px; margin: 4px 0 6px; max-width: 720px; }
 
   /* ---------- PHASE CARDS ---------- */
   .phase {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    margin: 18px 0; overflow: hidden;
+    margin: 14px 0; overflow: hidden;
   }
   .phase-head { padding: 18px 24px 14px; border-bottom: 1px solid var(--border); }
   .phase-head .row1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -114,24 +119,16 @@
     width: 24px; height: 24px; border-radius: 50%; font-size: 12.5px; font-weight: 600;
     margin-right: 10px; flex-shrink: 0; color: #fff;
   }
-  .phase[data-phase="1"] .phase-num { background: var(--teal); }
-  .phase[data-phase="2"] .phase-num { background: var(--navy-light); }
-  .phase[data-phase="3"] .phase-num { background: var(--amber); }
-  .phase-title { display: flex; align-items: center; font-size: 17px; font-weight: 650; }
-  .phase-dates { font-size: 12.5px; color: var(--slate); }
+  .phase[data-track="A"] .phase-num { background: var(--teal); }
+  .phase[data-track="F"] .phase-num { background: var(--navy-light); }
+  .phase[data-track="B"] .phase-num { background: var(--amber); }
+  .phase-title { display: flex; align-items: center; font-size: 16.5px; font-weight: 650; }
   .status-badge { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .03em; padding: 4px 10px; border-radius: 999px; }
   .status-not { background: #eceff1; color: #5b6670; }
   .status-progress { background: var(--amber-light); color: var(--amber); }
   .status-complete { background: var(--teal-light); color: var(--teal); }
-  .status-blocked { background: #fbe4e2; color: var(--red); }
-  .status-select {
-    font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .03em;
-    padding: 4px 24px 4px 10px; border-radius: 999px; border: none; cursor: pointer;
-    -webkit-appearance: none; -moz-appearance: none; appearance: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%234b5b6b'/></svg>");
-    background-repeat: no-repeat; background-position: right 9px center;
-  }
-  .phase-goal { font-size: 13.5px; color: var(--slate); margin: 8px 0 12px; max-width: 660px; }
+  .phase-dates { font-size: 12.5px; color: var(--slate); margin-top: 6px; }
+  .phase-goal { font-size: 13.5px; color: var(--slate); margin: 8px 0 12px; max-width: 700px; }
   .phase-bar-track { background: #eef1f3; border-radius: 999px; height: 6px; overflow: hidden; }
   .phase-bar-fill { background: var(--teal); height: 100%; border-radius: 999px; width: 0%; transition: width .2s ease; }
   .phase-progress-label { font-size: 11.5px; color: var(--slate); margin-top: 5px; }
@@ -141,6 +138,7 @@
   .activity:last-child { border-bottom: none; }
   .activity input[type=checkbox] { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
   .activity label { flex: 1; font-size: 14px; cursor: pointer; }
+  .activity label .tag-init { font-size: 10.5px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing:.03em; margin-right: 6px; }
   .activity.done label { color: #8b98a3; text-decoration: line-through; }
 
   .phase-footer { background: #fafbfc; padding: 12px 24px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--slate); }
@@ -149,17 +147,26 @@
   h2.section-title { font-size: 18px; font-weight: 650; margin: 36px 0 4px; color: var(--navy); }
   p.section-sub { color: var(--slate); font-size: 13px; margin: 0 0 16px; }
 
-  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 700px) { .rec-grid { grid-template-columns: 1fr; } .gantt-header, .gantt-row { grid-template-columns: 110px 1fr; } .milestone { width: 60px; font-size: 9px;} }
-  .rec-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px; }
-  .rec-card .rec-title { font-size: 13.5px; font-weight: 650; margin-bottom: 5px; color: var(--navy); }
-  .rec-card .rec-body { font-size: 13px; color: var(--slate); }
+  .open-items { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 4px 20px; }
+  .open-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 13px; align-items:flex-start; }
+  .open-item:last-child { border-bottom: none; }
+  .open-item .tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; background: var(--red); color: #fff; height: fit-content; white-space: nowrap; margin-top:1px; }
+  .open-item .tag.gate { background: var(--amber); }
+  .open-item .tag.decide { background: var(--navy-light); }
 
   footer.note { margin-top: 36px; font-size: 12px; color: #8b98a3; border-top: 1px solid var(--border); padding-top: 16px; }
 
+  @media (max-width: 760px) {
+    .gantt-header, .gantt-row { grid-template-columns: 120px 1fr; }
+    .gantt-header .wk { font-size: 8.5px; }
+    .gantt-milestones .lane, .milestone-lines { left: 120px; }
+    .milestone { width: 64px; }
+    .milestone .m-label { font-size: 8px; }
+  }
+
   @media print {
     header.top { background: #fff !important; color: var(--navy) !important; }
-    .pill, .status-badge { border: 1px solid var(--border) !important; }
+    .status-badge { border: 1px solid var(--border) !important; }
     .toolbar { display: none; }
     body { background: #fff; }
   }
@@ -169,173 +176,197 @@
 
 <header class="top">
   <div class="wrap">
-    <h1>Sales / Renewal Workflow — Project Plan</h1>
-    <div class="sub">Centivo · Phase 1 scope: mid-market new business proposals (stop-loss marketing → proposal generation) and renewals, end to end</div>
-    <div class="meta">
-      <span class="pill">Owner: Louis Levine</span>
-      <span class="pill">Working team: Ashok · Andrea · Mark</span>
-      <span class="pill">Window: Jul 13 – Sept 4, 2026 (8 weeks)</span>
-    </div>
+    <h1>Centivo — Master Project Plan</h1>
     <div class="overall-progress">
-      <div class="label">Overall progress — <span id="overall-pct">0%</span></div>
-      <div class="bar-track"><div class="bar-fill" id="overall-bar" style="width: 0%;"></div></div>
+      <div class="label">Overall progress — <span id="overall-pct">21%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="overall-bar" style="width: 21%;"></div></div>
     </div>
   </div>
 </header>
 
 <div class="wrap">
 
+  <div class="callout">
+    <strong>Why SPD/SBC leads.</strong> It is the cleaner, more linear process; its quick win (an AI-assisted intake gate that could remove most of the clarification back-and-forth) is finishable and points straight at the bottleneck; and it is plan-level work that can move without the Anthropic BAA. Proposals benefit from a month of foundation work (the system connections and BAA) first, so they lead September.
+  </div>
+
   <div class="toolbar">
-    <button class="action" onclick="downloadUpdatedFile()" style="border-color: var(--teal); color: var(--teal); font-weight: 650;">⬇ Download updated file</button>
-    <button class="action" onclick="window.print()">Export / Print</button>
+    <button class="action" onclick="exportHTML()">Download HTML</button>
     <button class="action" onclick="resetAll()">Reset checklist</button>
   </div>
-  <div style="text-align: right; font-size: 11.5px; color: var(--slate); margin: -2px 0 4px;">Check items off below, then click "Download updated file" to save a new index.html with the status baked in — commit and push that file to publish the change.</div>
 
   <!-- ============ GANTT ============ -->
   <div class="gantt-card">
     <div class="gantt-title">Timeline</div>
-    <div class="gantt-sub">Eight weeks, Jul 13 – Sept 4, 2026. Bars show planned span; diamonds mark the four target dates for this engagement.</div>
+    <div class="gantt-sub">August runs SPD/SBC plus the design and BAA foundation track in parallel; September into early October runs the sales-proposal build. Diamonds mark target dates.</div>
 
     <div class="gantt-header">
       <div></div>
-      <div class="wk"><span class="n">Wk 1</span>Jul 13</div>
-      <div class="wk"><span class="n">Wk 2</span>Jul 20</div>
-      <div class="wk"><span class="n">Wk 3</span>Jul 27</div>
-      <div class="wk"><span class="n">Wk 4</span>Aug 3</div>
-      <div class="wk"><span class="n">Wk 5</span>Aug 10</div>
-      <div class="wk"><span class="n">Wk 6</span>Aug 17</div>
-      <div class="wk"><span class="n">Wk 7</span>Aug 24</div>
-      <div class="wk"><span class="n">Wk 8</span>Aug 31</div>
+      <div class="wk"><span class="n">Wk 1</span>Jul 21</div>
+      <div class="wk"><span class="n">Wk 2</span>Jul 28</div>
+      <div class="wk"><span class="n">Wk 3</span>Aug 4</div>
+      <div class="wk"><span class="n">Wk 4</span>Aug 11</div>
+      <div class="wk"><span class="n">Wk 5</span>Aug 18</div>
+      <div class="wk"><span class="n">Wk 6</span>Aug 25</div>
+      <div class="wk"><span class="n">Wk 7</span>Sep 1</div>
+      <div class="wk"><span class="n">Wk 8</span>Sep 8</div>
+      <div class="wk"><span class="n">Wk 9</span>Sep 15</div>
+      <div class="wk"><span class="n">Wk 10</span>Sep 22</div>
+      <div class="wk"><span class="n">Wk 11</span>Sep 29</div>
     </div>
 
     <div class="gantt-chart">
       <div class="gantt-row">
-        <div class="row-label">Design &amp; Discovery<span class="dates">Jul 13 – Jul 31</span></div>
-        <div class="track"><div class="bar p1" style="left:0%; width:32%;">Design &amp; Discovery</div></div>
+        <div class="row-label">SPD/SBC — Discovery &amp; Design</div>
+        <div class="track"><div class="bar wsA" style="left:0%; width:16%;">Discovery &amp; Design</div></div>
       </div>
       <div class="gantt-row">
-        <div class="row-label">Build &amp; Pilot<span class="dates">Jul 25 – Aug 21</span></div>
-        <div class="track"><div class="bar p2" style="left:21%; width:49%;">Build &amp; Pilot</div></div>
+        <div class="row-label">SPD/SBC — Build &amp; Pilot</div>
+        <div class="track"><div class="bar wsA" style="left:9%; width:36%;">Build &amp; Pilot</div></div>
       </div>
       <div class="gantt-row">
-        <div class="row-label">Rollout<span class="dates">Aug 22 – Sept 4</span></div>
-        <div class="track"><div class="bar p3" style="left:71%; width:24%;">Rollout</div></div>
+        <div class="row-label">Foundations — Design + BAA</div>
+        <div class="track"><div class="bar found" style="left:18%; width:36%;">Design + BAA</div></div>
+      </div>
+      <div class="gantt-row">
+        <div class="row-label">Sales Proposal — Build &amp; Pilot</div>
+        <div class="track"><div class="bar wsB" style="left:54.5%; width:45.5%;">Build &amp; Pilot</div></div>
       </div>
 
       <div class="gantt-milestones">
         <div class="milestone-lines">
-          <div class="m-line" style="left:32%;"></div>
-          <div class="m-line" style="left:69.6%;"></div>
-          <div class="m-line" style="left:82.1%;"></div>
-          <div class="m-line" style="left:94.6%;"></div>
+          <div class="m-line" style="left:15%;"></div>
+          <div class="m-line" style="left:34%;"></div>
+          <div class="m-line" style="left:45%;"></div>
+          <div class="m-line" style="left:98%;"></div>
         </div>
         <div class="lane">
-          <div class="milestone" style="left:32%;"><div class="diamond"></div><div class="m-label">Design &amp; Discovery complete</div><div class="m-date">Jul 31</div></div>
-          <div class="milestone" style="left:69.6%;"><div class="diamond"></div><div class="m-label">Build &amp; Pilot complete</div><div class="m-date">Aug 21</div></div>
-          <div class="milestone" style="left:82.1%;"><div class="diamond"></div><div class="m-label">Rollout target complete</div><div class="m-date">Aug 28</div></div>
-          <div class="milestone" style="left:94.6%;"><div class="diamond"></div><div class="m-label">Hard deadline</div><div class="m-date">Sept 4</div></div>
+          <div class="milestone" style="left:15%;"><div class="diamond"></div><div class="m-label">SPD/SBC design locked</div><div class="m-date">Aug 1</div></div>
+          <div class="milestone" style="left:34%;"><div class="diamond"></div><div class="m-label">Intake-gate prototype ready</div><div class="m-date">Aug 15</div></div>
+          <div class="milestone" style="left:45%;"><div class="diamond"></div><div class="m-label">SPD/SBC piloted · Design/BAA path set</div><div class="m-date">Aug 25</div></div>
+          <div class="milestone" style="left:98%;"><div class="diamond"></div><div class="m-label">Proposal build piloted</div><div class="m-date">Oct 4</div></div>
         </div>
       </div>
     </div>
 
     <div class="legend">
-      <span><i class="p1"></i>Design &amp; Discovery</span>
-      <span><i class="p2"></i>Build &amp; Pilot</span>
-      <span><i class="p3"></i>Rollout</span>
+      <span><i class="wsA"></i>SPD/SBC</span>
+      <span><i class="found"></i>Foundations — Design + BAA</span>
+      <span><i class="wsB"></i>Sales Proposals</span>
     </div>
   </div>
 
-  <!-- ============ PHASE 1 ============ -->
-  <section class="phase" data-phase="1">
+  <!-- ============ WORKSTREAM A ============ -->
+  <h2 class="ws-title">SPD/SBC Generation</h2>
+  <p class="ws-sub">The cleaner process and the finishable quick win. Standardize the SPD/SBC templates themselves (consistent parent documents and benefit grids), then build an AI-assisted intake gate that front-loads complete, structured decisions before a request reaches Plan Docs. Target: standardized templates and a working intake gate before Open Enrollment (Sept/Oct) and the 50 renewals (Nov/Dec).</p>
+
+  <section class="phase" data-track="A">
     <div class="phase-head">
       <div class="row1">
-        <div class="phase-title"><span class="phase-num">1</span>Design &amp; Discovery</div>
-        <select class="status-select status-progress" data-status-select="">
-          <option value="Not started">Not started</option>
-          <option value="In progress" selected="">In progress</option>
-          <option value="Blocked">Blocked</option>
-          <option value="Complete">Complete</option>
-        </select>
+        <div class="phase-title"><span class="phase-num">1</span>Discovery &amp; Design</div>
+        <span class="status-badge status-progress" data-badge="">In progress</span>
       </div>
-      <div class="phase-dates">Weeks 1–3 · Jul 13 – Jul 31, 2026</div>
-      <p class="phase-goal">Audit the current-state workflow with Andrea and Mark, capture a time/volume baseline and business case inputs, design the target-state workflow and human-in-the-loop checkpoints, and determine the data-handling approach for any member-level or PHI data identified.</p>
+      <div class="phase-dates">In progress</div>
+      <p class="phase-goal">Map the standard current-state SPD/SBC process, design the end state and the four opportunity tracks, and stand up the pilot group.</p>
+      <div class="phase-bar-track"><div class="phase-bar-fill" data-fill="" style="width: 75%;"></div></div>
+      <div class="phase-progress-label"><span data-count="">3/4</span> deliverables complete</div>
+    </div>
+    <div class="activities">
+      <div class="activity done"><input type="checkbox" id="a1-1" checked=""><label for="a1-1">Standard current-state process documented (kickoff Jul 17 + process review Jul 23)</label></div>
+      <div class="activity"><input type="checkbox" id="a1-2"><label for="a1-2">Current-state and end-state workflow diagrams confirmed and validated</label></div>
+      <div class="activity done"><input type="checkbox" id="a1-3" checked=""><label for="a1-3">Four opportunity tracks aligned (standard docs, intake gate, generation, status tracking)</label></div>
+      <div class="activity done"><input type="checkbox" id="a1-4" checked=""><label for="a1-4">Pilot group named (Tanya on CS, Vivian on Plan Docs)</label></div>
+    </div>
+    <div class="phase-footer"><strong>Deliverables:</strong> SPD/SBC current-state process document; current-state and end-state workflow diagrams.</div>
+  </section>
+
+  <section class="phase" data-track="A">
+    <div class="phase-head">
+      <div class="row1">
+        <div class="phase-title"><span class="phase-num">2</span>Build &amp; Pilot</div>
+        <span class="status-badge status-not" data-badge="">Not started</span>
+      </div>
+      <div class="phase-dates">Jul 28 – Aug 25, 2026</div>
+      <p class="phase-goal">Build the AI-assisted intake gate that validates completeness and asks the clarifying questions up front, and pilot it with the CS and Plan Docs owners. Standard parent documents and the modular clause library are a Centivo content/legal prerequisite that must run in parallel.</p>
       <div class="phase-bar-track"><div class="phase-bar-fill" data-fill="" style="width: 0%;"></div></div>
       <div class="phase-progress-label"><span data-count="">0/5</span> deliverables complete</div>
     </div>
     <div class="activities">
-      <div class="activity"><input type="checkbox" id="p1-1"><label for="p1-1">Current-state sales/renewal proposal workflow documented</label></div>
-      <div class="activity"><input type="checkbox" id="p1-2"><label for="p1-2">Future-state workflow design and human-in-the-loop checkpoints designed</label></div>
-      <div class="activity"><input type="checkbox" id="p1-3"><label for="p1-3">Speed / Efficiency / Accuracy baseline and business case inputs captured</label></div>
-      <div class="activity"><input type="checkbox" id="p1-4"><label for="p1-4">Data-handling approach for any member-level/PHI data determined</label></div>
-      <div class="activity"><input type="checkbox" id="p1-5"><label for="p1-5">Scope and design signed off before Build &amp; Pilot begins</label></div>
+      <div class="activity"><input type="checkbox" id="a2-1"><label for="a2-1">Intake-checklist / chat prototype built from sample email threads</label></div>
+      <div class="activity"><input type="checkbox" id="a2-2"><label for="a2-2">Standard parent docs + modular clause library standardized — <em>Centivo content/legal, in parallel</em></label></div>
+      <div class="activity"><input type="checkbox" id="a2-3"><label for="a2-3">Human review gate defined for the intake output</label></div>
+      <div class="activity"><input type="checkbox" id="a2-4"><label for="a2-4">Piloted on live requests with Tanya (CS) and Vivian (Plan Docs)</label></div>
+      <div class="activity"><input type="checkbox" id="a2-5"><label for="a2-5">Open Enrollment readiness confirmed with Karen/Kenny</label></div>
     </div>
-    <div class="phase-footer"><strong>Deliverables:</strong> current-state workflow documentation, future-state workflow design, time/volume baseline &amp; business case inputs — all as docs.</div>
+    <div class="phase-footer"><strong>Deliverables:</strong> working intake-gate prototype; standardized template set (Centivo-owned content); pilot results log. Automated generation and status tracking (aligning to Kenny's Rally rollout) are sequenced later.</div>
   </section>
 
-  <!-- ============ PHASE 2 ============ -->
-  <section class="phase" data-phase="2">
+  <!-- ============ FOUNDATIONS ============ -->
+  <h2 class="ws-title">Foundations — Design + BAA</h2>
+  <p class="ws-sub">Runs alongside the SPD/SBC build in August. Current state and opportunities are already mapped; this finishes the target-state design, works out how the systems the team uses can connect to Claude within the security and PHI limits Colleen and Andrea hit, and pushes the BAA to an owned decision. This is the foundation the September proposal build depends on.</p>
+
+  <section class="phase" data-track="F">
     <div class="phase-head">
       <div class="row1">
-        <div class="phase-title"><span class="phase-num">2</span>Build &amp; Pilot</div>
-        <select class="status-select status-not" data-status-select="">
-          <option value="Not started" selected="">Not started</option>
-          <option value="In progress">In progress</option>
-          <option value="Blocked">Blocked</option>
-          <option value="Complete">Complete</option>
-        </select>
+        <div class="phase-title"><span class="phase-num">3</span>Design + BAA</div>
+        <span class="status-badge status-progress" data-badge="">In progress</span>
       </div>
-      <div class="phase-dates">Weeks 2–6 · Jul 25 – Aug 21, 2026 (overlaps Design &amp; Discovery by one week)</div>
-      <p class="phase-goal">Build the target workflow independently, then pilot it on live cases with the relevant team members. Exact build scope and pilot group — Andrea, Mark, or both — will be set coming out of Design &amp; Discovery, not fixed in advance. Kicks off a week early, alongside the tail end of Design &amp; Discovery, to leave room for early experimentation starting the last week of July.</p>
-      <div class="phase-bar-track"><div class="phase-bar-fill" data-fill="" style="width: 0%;"></div></div>
-      <div class="phase-progress-label"><span data-count="">0/3</span> deliverables complete</div>
+      <div class="phase-dates">Aug 4 – Aug 29, 2026</div>
+      <p class="phase-goal">Complete the remaining solution design, define how systems connect to Claude, push the BAA to an owned decision, and draw the boundary against engineering's PI3 project.</p>
+      <div class="phase-bar-track"><div class="phase-bar-fill" data-fill="" style="width: 17%;"></div></div>
+      <div class="phase-progress-label"><span data-count="">1/6</span> deliverables complete</div>
     </div>
     <div class="activities">
-      <div class="activity"><input type="checkbox" id="p2-1"><label for="p2-1">Production workflow built — templates and prompt/skill library, handed to Client's team</label></div>
-      <div class="activity"><input type="checkbox" id="p2-2"><label for="p2-2">Piloted on live cases for at least one week with the relevant team member(s)</label></div>
-      <div class="activity"><input type="checkbox" id="p2-3"><label for="p2-3">Pilot results log captured</label></div>
+      <div class="activity done"><input type="checkbox" id="f-1" checked=""><label for="f-1">Current-state process and opportunities mapped</label></div>
+      <div class="activity"><input type="checkbox" id="f-2"><label for="f-2">Target-state solution design completed</label></div>
+      <div class="activity"><input type="checkbox" id="f-3"><label for="f-3">Connection approach designed (how the team's tools connect to Claude, within security/PHI limits)</label></div>
+      <div class="activity"><input type="checkbox" id="f-4"><label for="f-4">BAA push driven to an owner and a date</label></div>
+      <div class="activity"><input type="checkbox" id="f-5"><label for="f-5">PI3 boundary defined with engineering (what we build vs. what they own)</label></div>
+      <div class="activity"><input type="checkbox" id="f-6"><label for="f-6">Renewal Lifecycle Project (Colleen/Susan) coordination and joint call held</label></div>
     </div>
-    <div class="phase-footer"><strong>Deliverables:</strong> production workflow (templates + prompt/skill library), handed to the Client team; pilot results log.</div>
+    <div class="phase-footer"><strong>Deliverables:</strong> target-state design; connection approach; BAA owner/date; PI3 boundary note.</div>
   </section>
 
-  <!-- ============ PHASE 3 ============ -->
-  <section class="phase" data-phase="3">
+  <!-- ============ WORKSTREAM B ============ -->
+  <h2 class="ws-title">Sales Proposals &amp; Renewals <span class="chip sep">Follows · September</span></h2>
+  <p class="ws-sub">Discovery is already complete (Andrea, Mark, and Colleen sessions plus the friction analysis and diagrams). September into early October builds the top initiatives, enabled by the August foundation work. Draft priority order below, for discussion.</p>
+
+  <section class="phase" data-track="B">
     <div class="phase-head">
       <div class="row1">
-        <div class="phase-title"><span class="phase-num">3</span>Rollout</div>
-        <select class="status-select status-not" data-status-select="">
-          <option value="Not started" selected="">Not started</option>
-          <option value="In progress">In progress</option>
-          <option value="Blocked">Blocked</option>
-          <option value="Complete">Complete</option>
-        </select>
+        <div class="phase-title"><span class="phase-num">4</span>Build &amp; Pilot</div>
+        <span class="status-badge status-not" data-badge="">Not started</span>
       </div>
-      <div class="phase-dates">Weeks 6–8 · Aug 22 – Sept 4, 2026 (hard deadline)</div>
-      <p class="phase-goal">Train Client's team to operate the finished workflow, finalize the governance baseline and operating runbook, and hand over a recap memo with a roadmap for future phases, including SPD generation.</p>
+      <div class="phase-dates">Sep 1 – Oct 4, 2026</div>
+      <p class="phase-goal">Build and pilot the top proposal initiatives with Andrea, Mark, and Sean. Initiative 1 is PHI-free and ready; initiative 2 is the standardized output template Sean and Ashok both want; initiative 3 is the highest-leverage tier and depends on the August foundation work.</p>
       <div class="phase-bar-track"><div class="phase-bar-fill" data-fill="" style="width: 0%;"></div></div>
-      <div class="phase-progress-label"><span data-count="">0/3</span> deliverables complete</div>
+      <div class="phase-progress-label"><span data-count="">0/4</span> deliverables complete</div>
     </div>
     <div class="activities">
-      <div class="activity"><input type="checkbox" id="p3-1"><label for="p3-1">Team training session(s) delivered</label></div>
-      <div class="activity"><input type="checkbox" id="p3-2"><label for="p3-2">Governance baseline and operating runbook delivered, Client-adapted</label></div>
-      <div class="activity"><input type="checkbox" id="p3-3"><label for="p3-3">Recap memo and roadmap for future phases delivered, including SPD generation sequencing</label></div>
+      <div class="activity"><input type="checkbox" id="b-1"><label for="b-1"><span class="tag-init">Initiative 1</span>Proposal intake gate — reuse the SPD pattern; plan-design/strategy completeness (PHI-free), hits the ~29% data-gap friction</label></div>
+      <div class="activity"><input type="checkbox" id="b-2"><label for="b-2"><span class="tag-init">Initiative 2</span>Standardized proposal output template — one result that looks the same every time (spec deductible variants, ASO vs. LF, carrier, med-only/med+Rx split); Sean's "one set of rates," built so AI can pre-populate it later</label></div>
+      <div class="activity"><input type="checkbox" id="b-3"><label for="b-3"><span class="tag-init">Initiative 3</span>System-connected provisioning + QA-assist — gated on the August connection work + BAA, bounded against PI3</label></div>
+      <div class="activity"><input type="checkbox" id="b-4"><label for="b-4">Piloted on live cases with Andrea and/or Mark</label></div>
     </div>
-    <div class="phase-footer"><strong>Deliverables:</strong> team training session(s); governance baseline and operating runbook; recap memo and roadmap for future phases.</div>
+    <div class="phase-footer"><strong>Deliverables:</strong> proposal intake gate; standardized output template; provisioning + QA-assist (foundation-dependent); pilot results log.</div>
   </section>
 
-  <div class="rec-card" style="margin: 28px 0 8px;">
-    <div class="rec-title">Note to self — this file's limits</div>
-    <div class="rec-body">Checkbox state saves locally in whatever browser opens the file — it won't sync if Ashok and Andrea each open their own copies. Treat Louis's copy as the source of truth and re-issue an updated version at each milestone, the same way other versioned deliverables are handled.</div>
+  <h2 class="section-title">Open items &amp; decisions still pending</h2>
+  <p class="section-sub">Resolving these unblocks specific work in the workstreams above.</p>
+  <div class="open-items">
+    <div class="open-item"><span class="tag decide">Decision</span>Sign off the sequence: SPD/SBC first (August), sales proposals second (September).</div>
+    <div class="open-item"><span class="tag gate">Gate</span>BAA with Anthropic needs an owner and a date. It does not block SPD/SBC; it gates the PHI-adjacent proposal work in September.</div>
+    <div class="open-item"><span class="tag gate">Gate</span>SPD/SBC standard-template and benefit-grid standardization owner and date (Centivo content/legal). This paces the August quick win; the AI cannot do it.</div>
   </div>
 
   <footer class="note">
-    Built Jul 14, 2026 from the Jul 13 sales/renewal working session (Ashok, Andrea, Mark) and the Jun 30 Stuart/Steph session. Source detail: <em>_intel/centivo-intel.md</em> and <em>_intel/centivo-sales-renewal-architecture.md</em>. This is a scope/timeline planning document — it does not restate contract terms, rates, or legal language.
+    Built Jul 23, 2026, superseding the single-workstream sales/renewal plan (v3, Jul 14). Reflects the Jul 23 SPD/SBC process review, the Jul 21 Colleen Russell Rev Ops session, and the proposal friction analysis. Source detail: <em>_intel/centivo-intel.md</em> and <em>_intel/centivo-workstreams-overview.md</em>. This is a scope/timeline planning document; it does not restate contract terms, rates, or legal language.
   </footer>
 
 </div>
 
 <script>
-  const STORAGE_KEY = 'centivo-plan-progress-v3';
+  const STORAGE_KEY = 'centivo-plan-progress-master-v4';
 
   function loadState() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
@@ -351,42 +382,12 @@
     const pct = total ? Math.round((done / total) * 100) : 0;
     section.querySelector('[data-fill]').style.width = pct + '%';
     section.querySelector('[data-count]').textContent = done + '/' + total;
+    const badge = section.querySelector('[data-badge]');
+    badge.classList.remove('status-not', 'status-progress', 'status-complete');
+    if (done === 0) { badge.textContent = 'Not started'; badge.classList.add('status-not'); }
+    else if (done === total) { badge.textContent = 'Complete'; badge.classList.add('status-complete'); }
+    else { badge.textContent = 'In progress'; badge.classList.add('status-progress'); }
     return { done, total };
-  }
-
-  const PHASE_STATUS_KEY = 'centivo-phase-status-v1';
-  const STATUS_CLASSES = ['status-not', 'status-progress', 'status-blocked', 'status-complete'];
-  const STATUS_CLASS_MAP = {
-    'Not started': 'status-not',
-    'In progress': 'status-progress',
-    'Blocked': 'status-blocked',
-    'Complete': 'status-complete'
-  };
-
-  function loadPhaseStatus() {
-    try { return JSON.parse(localStorage.getItem(PHASE_STATUS_KEY)) || {}; }
-    catch (e) { return {}; }
-  }
-  function savePhaseStatus(state) { localStorage.setItem(PHASE_STATUS_KEY, JSON.stringify(state)); }
-
-  function applyStatusClass(select) {
-    STATUS_CLASSES.forEach(c => select.classList.remove(c));
-    select.classList.add(STATUS_CLASS_MAP[select.value] || 'status-not');
-  }
-
-  function initPhaseStatus() {
-    const saved = loadPhaseStatus();
-    document.querySelectorAll('.status-select').forEach(sel => {
-      const phaseId = sel.closest('.phase').dataset.phase;
-      if (saved[phaseId]) sel.value = saved[phaseId];
-      applyStatusClass(sel);
-      sel.addEventListener('change', () => {
-        const s = loadPhaseStatus();
-        s[phaseId] = sel.value;
-        savePhaseStatus(s);
-        applyStatusClass(sel);
-      });
-    });
   }
 
   function updateOverall() {
@@ -403,7 +404,7 @@
   function init() {
     const state = loadState();
     document.querySelectorAll('.activity input[type=checkbox]').forEach(box => {
-      if (state[box.id]) box.checked = true;
+      if (box.id in state) box.checked = state[box.id];
       box.addEventListener('change', () => {
         const s = loadState();
         s[box.id] = box.checked;
@@ -411,41 +412,30 @@
         updateOverall();
       });
     });
-    initPhaseStatus();
     updateOverall();
   }
 
   function resetAll() {
     if (!confirm('Reset all checklist progress on this file?')) return;
     localStorage.removeItem(STORAGE_KEY);
-    document.querySelectorAll('.activity input[type=checkbox]').forEach(b => b.checked = false);
-    updateOverall();
+    location.reload();
   }
 
-  function downloadUpdatedFile() {
-    // Bake current checkbox state into the "checked" attribute so it survives
-    // as static HTML (the live "checked" property doesn't serialize on its own).
+  // Export a standalone copy of this page (with current checklist progress baked in)
+  // so it can be uploaded to GitHub Pages for public review.
+  function exportHTML() {
     document.querySelectorAll('.activity input[type=checkbox]').forEach(b => {
       if (b.checked) b.setAttribute('checked', ''); else b.removeAttribute('checked');
     });
-    // Bake the chosen phase status into the "selected" option so it survives as static HTML.
-    document.querySelectorAll('.status-select').forEach(sel => {
-      Array.from(sel.options).forEach(opt => {
-        if (opt.value === sel.value) opt.setAttribute('selected', '');
-        else opt.removeAttribute('selected');
-      });
-    });
     const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
     const blob = new Blob([html], { type: 'text/html' });
-    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
+    a.href = URL.createObjectURL(blob);
     a.download = 'index.html';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    alert('Downloaded index.html with current status baked in.\n\nReplace the file in your repo, then:\n\ncd centivo-project-plan-git\ngit add index.html\ngit commit -m "update status"\ngit push');
+    URL.revokeObjectURL(a.href);
   }
 
   init();
